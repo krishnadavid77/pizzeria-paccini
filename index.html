@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzería Paccini • Delivery en Asunción</title>
+    <meta name="description" content="Pizzería Paccini en Asunción, Paraguay. Las mejores pizzas con delivery rápido. Pedí por WhatsApp: 0986 293 967">
+    <meta property="og:title" content="Pizzería Paccini | Delivery de Pizzas en Asunción">
+    <meta property="og:description" content="Pizzas deliciosas con delivery en Asunción. Leonidas Escobar c/ Dr. Téllez. Pedí ya por WhatsApp.">
+    <meta property="og:image" content="https://picsum.photos/id/1016/1200/630">
+    <meta property="og:url" content="https://pizzeriapaccini.netlify.app">
+    <meta name="theme-color" content="#c2410f">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --primary: #c2410f;
+        }
+        
+        .tail-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .pizza-red {
+            color: #c2410f;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.5rem;
+            line-height: 1.1;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #c2410f;
+            transform: translateY(-1px);
+        }
+        
+        .pizza-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .pizza-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), url('https://picsum.photos/id/1016/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 50;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+        }
+        
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            background-color: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 font-sans">
+    <!-- Navbar -->
+    <nav id="navbar" class="bg-white border-b border-zinc-200 sticky top-0 z-50 transition-all">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-6 py-4 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-[#c2410f] rounded-2xl flex items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-pizza-slice text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-3xl tracking-tighter">Paccini</span>
+                        <span class="text-xs font-medium text-zinc-500 block -mt-1">PIZZERÍA</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#nosotros" class="nav-link text-zinc-700 hover:text-[#c2410f]">Nosotros</a>
+                    <a href="#menu" class="nav-link text-zinc-700 hover:text-[#c2410f]">Menú</a>
+                    <a href="#ubicacion" class="nav-link text-zinc-700 hover:text-[#c2410f]">Ubicación</a>
+                    <a href="#contacto" class="nav-link text-zinc-700 hover:text-[#c2410f]">Contacto</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/595986293967?text=Hola%20Pizzer%C3%ADa%20Paccini%2C%20quiero%20hacer%20un%20pedido" 
+                       target="_blank"
+                       class="inline-flex items-center gap-x-2 bg-[#c2410f] hover:bg-[#a63a0d] transition-colors text-white px-6 py-3 rounded-2xl text-sm font-semibold shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Pedir por WhatsApp</span>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                        class="md:hidden w-10 h-10 flex items-center justify-center text-zinc-700 hover:bg-zinc-100 rounded-xl">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t bg-white px-6 py-4">
+            <div class="flex flex-col gap-y-1 text-sm">
+                <a href="#nosotros" class="py-3 px-4 hover:bg-zinc-100 rounded-2xl">Nosotros</a>
+                <a href="#menu" class="py-3 px-4 hover:bg-zinc-100 rounded-2xl">Menú</a>
+                <a href="#ubicacion" class="py-3 px-4 hover:bg-zinc-100 rounded-2xl">Ubicación</a>
+                <a href="#contacto" class="py-3 px-4 hover:bg-zinc-100 rounded-2xl">Contacto</a>
+                
+                <div class="pt-3 border-t mt-2">
+                    <a href="https://wa.me/595986293967?text=Hola%20Pizzer%C3%ADa%20Paccini%2C%20quiero%20hacer%20un%20pedido" 
+                       target="_blank"
+                       class="flex items-center justify-center gap-x-2 bg-[#c2410f] text-white py-3.5 rounded-2xl font-semibold">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Pedir por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg h-[100dvh] min-h-[620px] flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-6 text-white relative z-10">
+            <div class="max-w-xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-sm mb-6 border border-white/30">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="font-medium">Delivery en Asunción • Abierto hoy</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter leading-none mb-4">
+                    Las pizzas que<br> 
+                    <span class="text-white">te enamoran</span>
+                </h1>
+                
+                <p class="text-xl text-white/90 max-w-md mb-8">
+                    Pizzería familiar en Asunción. 
+                    Delivery rápido y pizzas con sabor a tradición.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/595986293967?text=Hola%20Pizzer%C3%ADa%20Paccini%2C%20quiero%20hacer%20un%20pedido" 
+                       target="_blank"
+                       class="group flex items-center justify-center gap-x-3 bg-white text-[#c2410f] hover:bg-zinc-100 transition-all px-8 py-4 rounded-3xl font-semibold text-lg shadow-xl active:scale-[0.985]">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span class="font-bold">Hacé tu pedido ahora</span>
+                    </a>
+                    
+                    <a href="#menu" 
+                       class="flex items-center justify-center gap-x-2 border border-white/70 hover:bg-white/10 transition-colors px-8 py-4 rounded-3xl font-semibold text-lg">
+                        Ver el menú
+                    </a>
+                </div>
+                
+                <div class="flex items-center gap-x-6 mt-10 text-sm">
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 rounded-full ring-2 ring-white overflow-hidden"><img src="https://picsum.photos/id/1005/32/32" alt=""></div>
+                        <div class="w-8 h-8 rounded-full ring-2 ring-white overflow-hidden"><img src="https://picsum.photos/id/1011/32/32" alt=""></div>
+                        <div class="w-8 h-8 rounded-full ring-2 ring-white overflow-hidden"><img src="https://picsum.photos/id/1009/32/32" alt=""></div>
+                    </div>
+                    <div class="text-white/80 text-sm">
+                        <span class="font-semibold text-white">+480</span> clientes felices este mes
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block">
+            <div class="flex flex-col items-center text-white/60 text-xs tracking-[2px]">
+                <span>SCROLL</span>
+                <i class="fa-solid fa-chevron-down mt-1 animate-bounce"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust bar -->
+    <div class="bg-white border-b py-4">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm text-zinc-600">
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                    <span>Delivery en menos de 45 minutos</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                    <span>Ingredientes frescos todos los días</span>
+                </div>
+                <div class="flex items-center gap-x-2">
+                    <i class="fa-solid fa-check-circle text-emerald-500"></i>
+                    <span>Pagos en efectivo y transferencia</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="max-w-screen-2xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid md:grid-cols-12 gap-x-12 items-center">
+            <div class="md:col-span-7">
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-[#c2410f] mb-3">DESDE ASUNCIÓN</div>
+                <h2 class="section-title tracking-tighter mb-6">Una pizzería<br>con tradición familiar</h2>
+                
+                <div class="prose prose-zinc max-w-none text-[15px] text-zinc-600">
+                    <p class="mb-5">En Pizzería Paccini preparamos pizzas con masa casera, ingredientes de primera calidad y mucho cariño. Somos una pizzería familiar ubicada en el barrio de Asunción, especializada en delivery rápido y pizzas que realmente saben a Italia.</p>
+                    <p>Ya sea que busques una clásica Margherita, una Pepperoni bien cargada o nuestras especialidades de la casa, acá vas a encontrar el sabor que estás buscando.</p>
+                </div>
+                
+                <div class="mt-8 flex items-center gap-x-4">
+                    <div class="px-5 py-3 bg-zinc-100 rounded-2xl text-sm font-medium flex items-center gap-x-2">
+                        <i class="fa-solid fa-users text-[#c2410f]"></i>
+                        <span><strong>15+</strong> años de experiencia</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5 mt-10 md:mt-0">
+                <div class="aspect-[4/3] bg-zinc-900 rounded-3xl overflow-hidden shadow-xl relative">
+                    <img src="https://picsum.photos/id/1060/800/600" 
+                         alt="Interior de Pizzería Paccini - horno a leña y ambiente familiar" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <div class="text-sm opacity-75">Nuestro secreto</div>
+                        <div class="font-semibold text-xl">Masa fermentada 24hs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú Destacado -->
+    <section id="menu" class="bg-white py-16 border-y">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10">
+                <div>
+                    <div class="text-[#c2410f] text-xs tracking-[2.5px] font-semibold mb-1">NUESTRAS ESPECIALIDADES</div>
+                    <h2 class="section-title tracking-tighter">Menú destacado</h2>
+                </div>
+                <a href="https://wa.me/595986293967?text=Hola%2C%20quiero%20ver%20el%20men%C3%BA%20completo%20de%20Pizzer%C3%ADa%20Paccini" 
+                   target="_blank"
+                   class="mt-4 md:mt-0 inline-flex items-center text-sm font-semibold text-[#c2410f] hover:underline">
+                    Ver menú completo <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Pizza 1 -->
+                <div class="pizza-card bg-white border border-zinc-200 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="px-3 py-1 text-xs font-semibold bg-amber-100 text-amber-700 rounded-full">Clásica</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-semibold text-xl">₲ 45.000</span>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-2xl mt-4">Margherita</h3>
+                    <p class="text-sm text-zinc-600 mt-1 flex-1">Salsa de tomate casera, mozzarella fresca, albahaca y un toque de orégano.</p>
+                    <div class="text-xs text-emerald-600 mt-4 font-medium">• Vegetariana</div>
+                </div>
+                
+                <!-- Pizza 2 -->
+                <div class="pizza-card bg-white border border-zinc-200 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="px-3 py-1 text-xs font-semibold bg-red-100 text-red-700 rounded-full">Favorita</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-semibold text-xl">₲ 55.000</span>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-2xl mt-4">Pepperoni Picante</h3>
+                    <p class="text-sm text-zinc-600 mt-1 flex-1">Mozzarella, pepperoni en rodajas generosas y un toque de ají para los amantes del picante.</p>
+                    <div class="text-xs text-emerald-600 mt-4 font-medium">• La más pedida</div>
+                </div>
+                
+                <!-- Pizza 3 -->
+                <div class="pizza-card bg-white border border-zinc-200 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="px-3 py-1 text-xs font-semibold bg-purple-100 text-purple-700 rounded-full">Especial</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-semibold text-xl">₲ 62.000</span>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-2xl mt-4">Cuatro Quesos</h3>
+                    <p class="text-sm text-zinc-600 mt-1 flex-1">Mozzarella, gorgonzola, parmesano y provolone. Para los verdaderos amantes del queso.</p>
+                </div>
+                
+                <!-- Pizza 4 -->
+                <div class="pizza-card bg-white border border-zinc-200 rounded-3xl p-6 flex flex-col">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="px-3 py-1 text-xs font-semibold bg-orange-100 text-orange-700 rounded-full">De la casa</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-semibold text-xl">₲ 58.000</span>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-2xl mt-4">Paccini Especial</h3>
+                    <p class="text-sm text-zinc-600 mt-1 flex-1">Jamón, champiñones, morrón, aceitunas y un toque de nuestro alioli casero.</p>
+                    <div class="text-xs text-emerald-600 mt-4 font-medium">• Recomendada por el chef</div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 text-sm text-zinc-500">
+                * Precios sujetos a cambios. Consultá promociones del día por WhatsApp.
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación y Contacto -->
+    <section id="ubicacion" class="max-w-screen-2xl mx-auto px-6 py-16">
+        <div class="grid lg:grid-cols-2 gap-x-12 gap-y-12">
+            <!-- Info -->
+            <div>
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-[#c2410f] mb-3">VENÍ A CONOCERNOS</div>
+                <h2 class="section-title tracking-tighter mb-8">Estamos en<br>Asunción</h2>
+                
+                <div class="space-y-8">
+                    <!-- Address -->
+                    <div class="flex gap-5">
+                        <div class="mt-1">
+                            <i class="fa-solid fa-map-marker-alt text-3xl text-[#c2410f]"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-xl">Dirección</div>
+                            <div class="text-lg mt-1">Leonidas Escobar c/ Dr. Téllez</div>
+                            <div class="text-zinc-600">Asunción, Paraguay</div>
+                            <a href="https://maps.google.com/?q=Leonidas+Escobar+c%2F+Dr.+T%C3%A9llez%2C+Asunci%C3%B3n%2C+Paraguay" 
+                               target="_blank"
+                               class="inline-flex items-center text-sm text-[#c2410f] hover:underline mt-3 font-medium">
+                                Abrir en Google Maps <i class="fa-solid fa-external-link-alt ml-1.5 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="flex gap-5">
+                        <div class="mt-1">
+                            <i class="fa-solid fa-phone text-3xl text-[#c2410f]"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-xl">Teléfono / WhatsApp</div>
+                            <a href="tel:+595986293967" class="block text-2xl font-semibold tracking-tight mt-1 hover:text-[#c2410f] transition-colors">
+                                0986 293 967
+                            </a>
+                            <div class="text-sm text-zinc-500 mt-0.5">(+595) 984 988669</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hours -->
+                    <div class="flex gap-5">
+                        <div class="mt-1">
+                            <i class="fa-solid fa-clock text-3xl text-[#c2410f]"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-xl mb-2">Horarios de atención</div>
+                            <div class="space-y-1 text-[15px]">
+                                <div class="flex justify-between max-w-[260px]">
+                                    <span class="text-zinc-600">Lunes a Domingo</span> 
+                                    <span class="font-medium">18:00 - 23:30</span>
+                                </div>
+                            </div>
+                            <div class="text-xs text-amber-600 mt-3">* Horarios pueden variar. Confirmá por WhatsApp.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map -->
+            <div class="rounded-3xl overflow-hidden border border-zinc-200 shadow-sm h-[420px] lg:h-full min-h-[380px]">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.8!2d-57.63!3d-25.28!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDE2JzQ4LjAiUyA1N8KwMzcnNDguMCJX!5e0!3m2!1ses!2spy!4v1700000000000"
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section id="contacto" class="bg-zinc-900 py-16 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 text-center">
+            <div class="max-w-lg mx-auto">
+                <h2 class="text-4xl font-bold tracking-tighter mb-4">¿Listo para pedir?</h2>
+                <p class="text-zinc-400 mb-8">Escribinos por WhatsApp y recibí tu pizza en minutos. Nuestro asistente virtual te ayuda a elegir.</p>
+                
+                <a href="https://wa.me/595986293967?text=Hola%20Pizzer%C3%ADa%20Paccini%21%20Quiero%20hacer%20un%20pedido" 
+                   target="_blank"
+                   class="inline-flex items-center justify-center gap-x-3 bg-[#25D366] hover:bg-[#128C7E] transition-all text-white font-bold text-xl px-10 py-5 rounded-3xl shadow-2xl w-full sm:w-auto">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    <span>Chatear con Paccini ahora</span>
+                </a>
+                
+                <p class="text-xs text-zinc-500 mt-6">Respuesta inmediata • Pagos en efectivo y transferencia</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-8 text-sm">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-y-4 text-zinc-500">
+                <div>
+                    © 2026 Pizzería Paccini. Todos los derechos reservados.<br>
+                    <span class="text-xs">Leonidas Escobar c/ Dr. Téllez, Asunción, Paraguay</span>
+                </div>
+                
+                <div class="flex items-center gap-x-5 text-xs">
+                    <a href="#" class="hover:text-zinc-900">Política de privacidad</a>
+                    <span class="text-zinc-300">•</span>
+                    <a href="#" class="hover:text-zinc-900">Términos</a>
+                </div>
+                
+                <div class="flex items-center gap-x-4 text-xl">
+                    <a href="https://www.instagram.com/pizzeriapaccini/" target="_blank" class="hover:text-[#c2410f]"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/PizzeriaPaccini/" target="_blank" class="hover:text-[#c2410f]"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/595986293967?text=Hola%20Pizzer%C3%ADa%20Paccini%2C%20quiero%20hacer%20un%20pedido" 
+       target="_blank"
+       class="whatsapp-float md:hidden flex items-center justify-center w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl">
+        <i class="fa-brands fa-whatsapp text-4xl"></i>
+    </a>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#c2410f');
+        }
+        
+        // Navbar scroll effect
+        function initNavbar() {
+            const navbar = document.getElementById('navbar');
+            let lastScroll = 0;
+            
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll > 50) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+                
+                lastScroll = currentScroll;
+            });
+        }
+        
+        // Mobile menu
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            
+            if (!btn || !menu) return;
+            
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                
+                const icon = btn.querySelector('i');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+            
+            // Close menu when clicking a link
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    const icon = btn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        const offset = 80;
+                        const bodyRect = document.body.getBoundingClientRect().top;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition - bodyRect - offset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+        
+        // Initialize everything
+        function init() {
+            initializeTailwind();
+            initNavbar();
+            initMobileMenu();
+            initSmoothScroll();
+            
+            // Optional: Add a subtle animation to pizza cards
+            const cards = document.querySelectorAll('.pizza-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    card.style.transitionDelay = (index * 80) + 'ms';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300);
+            });
+            
+            console.log('%c[Pizzería Paccini] Sitio web listo para Meta verification ✅', 'color:#c2410f');
+        }
+        
+        // Boot
+        window.onload = init;
+    </script>
+</body>
+</html>
